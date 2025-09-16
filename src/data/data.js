@@ -92,3 +92,31 @@ export const citas = [
     estado: "pendiente",
   },
 ];
+
+export const statisticsPerDoctorFromData = [
+  {
+    doctorName: "Dr. Pérez",
+    numberOfPatientsAssigned: 0,
+    especialidad: "Cardiología",
+  },
+  {
+    doctorName: "Dra. González",
+    numberOfPatientsAssigned: 0,
+    especialidad: "Pediatría",
+  },
+  {
+    doctorName: "Dr. Martínez",
+    numberOfPatientsAssigned: 0,
+    especialidad: "Cardiología",
+  },
+  {
+    doctorName: "Dra. López",
+    numberOfPatientsAssigned: 0,
+    especialidad: "Neurología",
+  },
+  {
+    doctorName: "Dr. Ruiz",
+    numberOfPatientsAssigned: 0,
+    especialidad: "Pediatría",
+  },
+];
