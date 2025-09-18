@@ -14,7 +14,7 @@ body {
   justify-content: center;
   font-family: Arial;
   overflow: scroll;
-  
+  padding-bottom: 2%;
 }
 .main-container {
   font-family: Arial;

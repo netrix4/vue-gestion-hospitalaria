@@ -5,7 +5,7 @@ import "@/styles.css";
 
 const doctorsBySpeciality = ref([]);
 
-const sortByExperience = () => {
+const onSortByExperience = () => {
   const medicalSpecialities = [
     ...new Set(doctores.map((doctor) => doctor.especialidad)),
   ];
@@ -24,11 +24,16 @@ const sortByExperience = () => {
 <template>
   <div class="card-element-wrapper">
     <div class="card-element-header">
-      <h2>Ordenar por experiencia</h2>
+      <h2>Encontrar Mayor Experiencia</h2>
     </div>
     <div class="card-element-content-main-title" id="cardContent">
       <p>4. Encontrar doctores con mayor experiencia por especialidad</p>
-      <button class="button-generic" @click="sortByExperience">
+      <div v-for="doctor in doctores">
+        <li>
+          {{ doctor.nombre }} con {{ doctor.experiencia }} años de experiencia
+        </li>
+      </div>
+      <button class="button-generic" @click="onSortByExperience">
         Encontrar
       </button>
 

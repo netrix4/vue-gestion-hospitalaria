@@ -20,7 +20,7 @@ const getPriorityValue = (priority) => {
   }
 };
 
-const sortPatientsByPriority = () => {
+const onSortPatientsByPriority = () => {
   sortedPatients.value = pacientes.map((paciente) => {
     if (paciente.edad > 60 && getPriorityValue(paciente.prioridad) >= 3) {
       return { ...paciente, prioridad: "critica" };
@@ -33,7 +33,6 @@ const sortPatientsByPriority = () => {
       getPriorityValue(sortedNextPatient.prioridad) -
       getPriorityValue(sortedPatient.prioridad)
   );
-  console.log(sortedPatients);
 };
 </script>
 
@@ -42,7 +41,7 @@ const sortPatientsByPriority = () => {
     <div class="card-element-header">
       <h2>Priorizar Pacientes</h2>
     </div>
-    <div class="card-element-content">
+    <div class="card-element-content-main-title">
       <p>
         2. Priorizar pacientes según urgencia y edad (alta prioridad + edad > 60
         = crítico)
@@ -54,7 +53,9 @@ const sortPatientsByPriority = () => {
         ${paciente.prioridad}, edad: ${paciente.edad}`
         }}
       </li>
-      <button @click="sortPatientsByPriority">Ordenar</button>
+      <button class="button-generic" @click="onSortPatientsByPriority">
+        Ordenar
+      </button>
       <p v-if="sortedPatients?.length == 0">No hay orden todavia</p>
       <li v-else v-for="patient in sortedPatients">
         {{

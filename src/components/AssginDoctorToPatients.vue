@@ -5,7 +5,7 @@ import "@/styles.css";
 
 let assignedDoctors = ref([]);
 
-const assignDoctorsToPatients = () => {
+const onAssignDoctorsToPatients = () => {
   pacientes.forEach((paciente) => {
     let doctoresApropiados = doctores.filter(
       (doctor) => paciente.especialidadRequerida === doctor.especialidad
@@ -23,17 +23,23 @@ const assignDoctorsToPatients = () => {
     <div class="card-element-header">
       <h2>Asignar Doctor a Paciente</h2>
     </div>
-    <div class="card-element-content" id="cardContent">
+    <div class="card-element-content-main-title">
       <p>
         1.- Asignar doctores a pacientes segun especialidad y disponibilidad
       </p>
       <p>Pacientes pendientes:</p>
-      <li v-for="paciente in pacientes">
+      <li v-for="paciente in pacientes" :key="`${paciente.id}`">
         {{
           `${paciente.nombre}  necesita un: ${paciente.especialidadRequerida}`
         }}
       </li>
-      <button id="compile" @click="assignDoctorsToPatients">Asignar</button>
+      <button
+        class="button-generic"
+        id="compile"
+        @click="onAssignDoctorsToPatients"
+      >
+        Asignar
+      </button>
       <p v-if="assignedDoctors?.length == 0">No hay doctores asignados</p>
       <li v-else v-for="doctorToPatient in assignedDoctors">
         {{

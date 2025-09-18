@@ -1,10 +1,11 @@
 <script setup>
 import "./styles.css";
+import Blank from "./components/Blank.vue";
 import AssginDoctorToPatients from "./components/AssginDoctorToPatients.vue";
 import PrioritizePatients from "./components/PrioritizePatients.vue";
 import GenerateReport from "./components/GenerateReport.vue";
-import Blank from "./components/Blank.vue";
 import FindBestDoctor from "./components/FindBestDoctor.vue";
+import AverageAttendingTime from "./components/AverageAttendingTime.vue";
 </script>
 
 <template>
@@ -24,6 +25,7 @@ import FindBestDoctor from "./components/FindBestDoctor.vue";
     <GenerateReport />
     <div class="card-users-wrapper">
       <FindBestDoctor />
+      <AverageAttendingTime />
     </div>
   </div>
 </template>

@@ -5,7 +5,8 @@ import { pacientes, doctores } from "@/data/data";
 import "@/styles.css";
 
 // let statisticsPerDoctor = [structuredClone(statisticsPerDoctorFromData)];
-let statisticsPerDoctor = [0, 0, 0, 0, 0];
+// let statisticsPerDoctor = [0, 0, 0, 0, 0];
+let statisticsPerDoctor = new Array(5).fill(0);
 let assignedDoctors = ref([]);
 
 const assignDoctorsToPatients = () => {
@@ -35,13 +36,14 @@ const generateStatistics = () => {
           statisticsPerDoctor[4] += 1;
 
         default:
-          break;
+          console.log(new Error("Algo salio mal contadon estadisticas"));
+        // break;
       }
     });
   });
 };
 
-const generateReport = () => {
+const onGenerateReport = () => {
   assignDoctorsToPatients();
   generateStatistics();
   const data = [
@@ -54,7 +56,6 @@ const generateReport = () => {
         "Dra. López",
         "Dr. Ruiz",
       ],
-      //   type: "histogram",
     },
   ];
   const layout = {
@@ -77,7 +78,7 @@ const generateReport = () => {
     <div class="card-element-content-main-title" id="cardContent">
       <p>3. Generar reporte de carga de trabajo por especialidad</p>
       <p>Presiona para generar</p>
-      <button class="button-generic" @click="generateReport">Generar</button>
+      <button class="button-generic" @click="onGenerateReport">Generar</button>
       <div id="myDiv"></div>
     </div>
   </div>
